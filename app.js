@@ -4,11 +4,11 @@ let currentAnime = "all";
 // 1. 初始化地图（默认定位在关东地区）
 const map = L.map("map").setView([35.5, 139.6], 9);
 
-// 换用 CDN 加速的 CARTO 地图图层（免费、加载快、颜值更高）
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
-  subdomains: "abcd",
-  maxZoom: 19
+// 使用日本国土地理院官方免费淡色地图（免 API Key、加载稳定）
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+  attribution: "<a href='https://maps.gsi.go.jp/development/ichiran.html' target='_blank'>国土地理院</a>",
+  minZoom: 5,
+  maxZoom: 18
 }).addTo(map);
 
 // 用来统一管理地图上的图钉，方便筛选时清空重画
