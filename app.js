@@ -4,9 +4,11 @@ let currentAnime = "all";
 // 1. 初始化地图（默认定位在关东地区）
 const map = L.map("map").setView([35.5, 139.6], 9);
 
-// 加载免费的 OpenStreetMap 地图图层
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: "&copy; OpenStreetMap contributors"
+// 换用 CDN 加速的 CARTO 地图图层（免费、加载快、颜值更高）
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+  subdomains: "abcd",
+  maxZoom: 19
 }).addTo(map);
 
 // 用来统一管理地图上的图钉，方便筛选时清空重画
