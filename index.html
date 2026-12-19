@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多语言动漫圣地巡礼指南</title>
+  <!-- 引入免费的 Leaflet 地图样式 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部导航与三语切换 -->
+  <header class="header">
+    <h1 id="site-title">动漫圣地巡礼指南</h1>
+    <div class="lang-switch">
+      <button data-lang="ja">日本語</button>
+      <button data-lang="zh" class="active">中文</button>
+      <button data-lang="en">English</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 作品筛选栏 -->
+    <section class="toolbar">
+      <label for="anime-filter" id="filter-label">选择作品：</label>
+      <select id="anime-filter">
+        <option value="all" id="opt-all">全部作品</option>
+        <option value="yourname">君の名は。 / 你的名字</option>
+        <option value="slamdunk">SLAM DUNK / 灌篮高手</option>
+      </select>
+    </section>
+
+    <!-- 核心区：左侧地点列表 + 右侧互动地图 -->
+    <section class="main-grid">
+      <div id="spot-list" class="spot-list"></div>
+      <div id="map" class="map-box"></div>
+    </section>
+
+    <!-- 巡礼礼仪指南 -->
+    <section class="manners-box">
+      <h2 id="manners-title">巡礼礼仪指南</h2>
+      <ul id="manners-list"></ul>
+    </section>
+  </main>
+
+  <!-- 引入 Leaflet 地图库与本地脚本 -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
