@@ -4,47 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>多语言动漫圣地巡礼指南</title>
-  <!-- 引入免费的 Leaflet 地图样式 -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 顶部导航与三语切换 -->
-  <header class="header">
-    <h1 id="site-title">动漫圣地巡礼指南</h1>
-    <div class="lang-switch">
-      <button data-lang="ja">日本語</button>
-      <button data-lang="zh" class="active">中文</button>
-      <button data-lang="en">English</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 id="site-title">动漫圣地巡礼指南</h1>
+      <div class="lang-buttons">
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 作品筛选栏 -->
-    <section class="toolbar">
-      <label for="anime-filter" id="filter-label">选择作品：</label>
-      <select id="anime-filter">
-        <option value="all" id="opt-all">全部作品</option>
-        <option value="yourname">君の名は。 / 你的名字</option>
-        <option value="slamdunk">SLAM DUNK / 灌篮高手</option>
-      </select>
+    <!-- 关键词联想搜索栏 -->
+    <section class="search-bar-section">
+      <label id="search-label" for="search-input">搜索圣地或作品：</label>
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="search-input"
+          autocomplete="off"
+          placeholder="输入地点或动漫名（如：神社、镰仓、你的名字、孤独摇滚）..."
+        />
+        <button id="clear-search-btn" type="button" title="清除">×</button>
+        <ul id="search-suggestions" class="suggestions-list" hidden></ul>
+      </div>
     </section>
 
-    <!-- 核心区：左侧地点列表 + 右侧互动地图 -->
-    <section class="main-grid">
+    <!-- 左侧词条列表 + 右侧地图 -->
+    <section class="content-grid">
       <div id="spot-list" class="spot-list"></div>
       <div id="map" class="map-box"></div>
     </section>
 
-    <!-- 巡礼礼仪指南 -->
-    <section class="manners-box">
-      <h2 id="manners-title">巡礼礼仪指南</h2>
-      <ul id="manners-list"></ul>
+    <!-- 礼仪指南 -->
+    <section class="etiquette-box">
+      <h2 id="etiquette-title">巡礼礼仪指南（请务必遵守）</h2>
+      <ul id="etiquette-list"></ul>
     </section>
   </main>
 
-  <!-- 引入 Leaflet 地图库与本地脚本 -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
